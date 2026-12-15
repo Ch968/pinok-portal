@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Finance - PINOK STAKE Portal</title>
+    <link rel="stylesheet" href="/css/portal.css">
+</head>
+<body>
+
+<header class="topbar">
+    <strong>PINOK STAKE · Finance</strong>
+    <a href="/portal.html" class="btn btn-small nav-link-btn">Portal home</a>
+    <span id="who" class="muted"></span>
+    <button id="logoutBtn" class="btn btn-small">Log out</button>
+</header>
+
+<main class="wrap">
+
+    <nav class="tabs">
+        <button class="tab active" data-tab="record" type="button">Record</button>
+        <button class="tab" data-tab="approvals" type="button" id="tabApprovals">Approvals</button>
+        <button class="tab" data-tab="payments" type="button">Payments</button>
+        <button class="tab" data-tab="reconciliation" type="button" id="tabRecon">Reconciliation</button>
+        <button class="tab" data-tab="reports" type="button">Reports</button>
+        <button class="tab" data-tab="records" type="button">All records</button>
+    </nav>
+
+    <!-- RECORD -->
+    <section class="tab-panel" id="tab-record">
+        <div class="two-col">
+            <div class="card">
+                <h2>Record an expense</h2>
+                <form id="expForm">
+                    <label>Brand <select name="brand_id" class="brand-select" required></select></label>
+                    <label>Description <input name="description" required></label>
+                    <div class="grid2">
+                        <label>Amount (₦) <input name="amount" type="number" step="0.01" min="0.01" required></label>
+                        <label>Date <input type="date" name="expense_date" required></label>
+                        <label>Department <input name="department"></label>
+                        <label>Payment method <select name="payment_method" class="method-select" required></select></label>
+                        <label>Person responsible <select name="responsible_user_id" class="people-select"></select></label>
+                    </div>
+                    <label>Remarks <textarea name="remarks" rows="2"></textarea></label>
+                    <label>Receipt or quote (PDF, JPG, PNG, max 10 MB)
+                        <input type="file" name="receipt" accept=".pdf,.jpg,.jpeg,.png">
+                    </label>
+                    <button class="btn" type="submit">Record expense</button>
+                </form>
+                <p id="expMsg" class="muted"></p>
+            </div>
+
+            <div class="card">
+                <h2>Record income</h2>
+                <form id="incForm">
+                    <label>Brand <select name="brand_id" class="brand-select" required></select></label>
+                    <label>Source of income <input name="source" required></label>
+                    <div class="grid2">
+                        <label>Amount (₦) <input name="amount" type="number" step="0.01" min="0.01" required></label>
+                        <label>Date <input type="date" name="income_date" required></label>
+                        <label>Payment method <select name="payment_method" class="method-select" required></select></label>
+                        <label>Transaction reference <input name="transaction_reference"></label>
+                    </div>
+                    <label>Remarks <textarea name="remarks" rows="2"></textarea></label>
+                    <label>Receipt (PDF, JPG, PNG, max 10 MB)
+                        <input type="file" name="receipt" accept=".pdf,.jpg,.jpeg,.png">
+                    </label>
+                    <button class="btn" type="submit">Record income</button>
+                </form>
+                <p id="incMsg" class="muted"></p>
+            </div>
+        </div>
+    </section>
+
+    <!-- APPROVALS -->
+    <section class="tab-panel" id="tab-approvals" hidden>
+        <div class="card">
+            <h2>Expenses waiting for approval</h2>
+            <p class="muted">Expenses above ₦<span id="thresholdText"></span> need two different approvers.</p>
+            <div id="approvalList"></div>
+        </div>
+        <div class="card" id="verifyCard">
+            <h2>Income to verify</h2>
+            <div id="verifyList"></div>
+        </div>
+    </section>
+
+    <!-- PAYMENTS -->
+    <section class="tab-panel" id="tab-payments" hidden>
+        <div class="card">
+            <h2>Approved, not yet paid</h2>
+            <p class="muted">Attach the proof of payment or receipt before confirming payment.</p>
+            <div id="payList"></div>
+        </div>
+    </section>
+
+    <!-- RECONCILIATION -->
+    <section class="tab-panel" id="tab-reconciliation" hidden>
+        <div class="card">
+            <h2>Waiting to be reconciled</h2>
+            <p class="muted">Match each item to its line on the bank statement. Recorded figures are not treated as bank-confirmed until this step is done.</p>
+            <div id="reconList"></div>
+        </div>
+    </section>
+
+    <!-- REPORTS -->
+    <section class="tab-panel" id="tab-reports" hidden>
+        <div class="card">
+            <form id="repForm" class="inline-form">
+                <label>Brand <select name="brand_id" class="brand-select"></select></label>
+                <label>Group by
+                    <select name="group">
+                        <option value="month">Month</option>
+                        <option value="day">Day</option>
+                    </select>
+                </label>
+                <label>From <input type="date" name="from"></label>
+                <label>To <input type="date" name="to"></label>
+                <button class="btn btn-small" type="submit">Run report</button>
+            </form>
+            <div id="reportBox"></div>
+        </div>
+        <div class="card" id="budgetCard">
+            <h2>Monthly budget</h2>
+            <form id="budgetForm" class="inline-form">
+                <label>Brand <select name="brand_id" class="brand-select" required></select></label>
+                <label>Month <input type="month" name="month" required></label>
+                <label>Budget (₦) <input type="number" name="amount" step="0.01" min="0.01" required></label>
+                <button class="btn btn-small" type="submit">Save budget</button>
+            </form>
+            <p id="budgetMsg" class="muted"></p>
+        </div>
+    </section>
+
+    <!-- ALL RECORDS -->
+    <section class="tab-panel" id="tab-records" hidden>
+        <div class="card">
+            <div class="inline">
+                <h2 style="margin:0">Expenses</h2>
+                <select id="expFilter">
+                    <option value="">All</option>
+                    <option value="pending_approval">Pending approval</option>
+                    <option value="approved">Approved</option>
+                    <option value="rejected">Rejected</option>
+                </select>
+            </div>
+            <div id="expList"></div>
+        </div>
+        <div class="card">
+            <h2>Income</h2>
+            <div id="incList"></div>
+        </div>
+    </section>
+
+</main>
+
+<script src="/js/finance.js"></script>
+</body>
+</html>

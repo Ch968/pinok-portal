@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Company Portal - PINOK STAKE</title>
+    <link rel="stylesheet" href="/css/portal.css">
+</head>
+<body>
+
+<header class="topbar">
+    <strong>PINOK STAKE · Portal</strong>
+    <span id="who" class="muted"></span>
+    <a href="/finance.html" class="btn btn-small nav-link-btn">Finance</a>
+    <a href="/admin.html" class="btn btn-small nav-link-btn">Administration</a>
+    <a href="/operations.html" class="btn btn-small nav-link-btn">Daily work</a>
+    <a href="/management.html" class="btn btn-small nav-link-btn">Management</a>
+    <a href="/security.html" class="btn btn-small nav-link-btn">Security</a>
+    <button id="logoutBtn" class="btn btn-small">Log out</button>
+</header>
+
+<main class="wrap">
+
+    <div id="mustChange" class="notice" hidden>
+        You are using a temporary password. Please set your own password below to unlock the portal.
+    </div>
+
+    <section class="card" id="accountSection">
+        <h2>My account</h2>
+        <form id="passwordForm" class="grid2">
+            <label>Current password
+                <input type="password" name="current_password" required autocomplete="current-password">
+            </label>
+            <label>New password (at least 10 characters)
+                <input type="password" name="new_password" minlength="10" required autocomplete="new-password">
+            </label>
+            <label>Confirm new password
+                <input type="password" name="confirm_password" minlength="10" required autocomplete="new-password">
+            </label>
+            <div><button class="btn" type="submit">Change password</button></div>
+        </form>
+        <p id="pwMsg" class="muted"></p>
+    </section>
+
+    <div id="mainSections" hidden>
+
+        <section class="card">
+            <h2>Brands</h2>
+            <div id="brandList" class="chips"></div>
+            <form id="brandForm" class="inline admin-only" hidden>
+                <input name="name" placeholder="New brand name" required>
+                <button class="btn" type="submit">Add brand</button>
+            </form>
+            <p id="brandMsg" class="muted"></p>
+        </section>
+
+        <section class="card">
+            <h2>Staff</h2>
+            <div id="staffList"></div>
+
+            <div id="newStaffBox" class="admin-only" hidden>
+                <h3>Add staff member</h3>
+                <form id="staffForm">
+                    <div class="grid2">
+                        <label>Full name
+                            <input name="full_name" required>
+                        </label>
+                        <label>Email
+                            <input type="email" name="email" required>
+                        </label>
+                        <label>Phone
+                            <input name="phone">
+                        </label>
+                        <label>Position
+                            <input name="position">
+                        </label>
+                        <label>Department
+                            <input name="department">
+                        </label>
+                        <label>Employment date
+                            <input type="date" name="employment_date">
+                        </label>
+                        <label class="ceo-only" hidden>Group-wide role (CEO only)
+                            <select name="group_role">
+                                <option value="">None (brand staff)</option>
+                                <option value="general_manager">General Manager</option>
+                                <option value="secretary">Secretary</option>
+                                <option value="accountant">Accountant</option>
+                            </select>
+                        </label>
+                    </div>
+
+                    <h4>Brands and role in each brand</h4>
+                    <div id="staffBrands"></div>
+
+                    <button class="btn" type="submit">Add staff member</button>
+                </form>
+                <div id="tempBox" class="notice" hidden></div>
+            </div>
+        </section>
+
+    </div>
+</main>
+
+<script src="/js/portal.js"></script>
+</body>
+</html>

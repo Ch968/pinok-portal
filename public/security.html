@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Security - PINOK STAKE Portal</title>
+    <link rel="stylesheet" href="/css/portal.css">
+</head>
+<body>
+
+<header class="topbar">
+    <strong>PINOK STAKE · Security</strong>
+    <a href="/portal.html" class="btn btn-small nav-link-btn">Portal home</a>
+    <span id="who" class="muted"></span>
+    <button id="logoutBtn" class="btn btn-small" type="button">Log out</button>
+</header>
+
+<main class="wrap">
+
+    <section class="card">
+        <h2>Two-factor login</h2>
+        <p id="statusText" class="muted"></p>
+        <div id="requiredNote" class="notice" hidden>
+            Two-factor login is required for your role. You will enter a code from your phone each time you log in.
+        </div>
+    </section>
+
+    <section class="card" id="setupBox" hidden>
+        <h2>Set up your authenticator app</h2>
+        <p>1. Install <strong>Google Authenticator</strong> or <strong>Microsoft Authenticator</strong> on your phone.</p>
+        <p>2. Press <strong>Start setup</strong> below, then scan the QR code with the app.</p>
+        <p>3. Type the 6-digit code the app shows, then press <strong>Confirm</strong>.</p>
+        <button id="startSetup" class="btn" type="button">Start setup</button>
+
+        <div id="qrArea" hidden>
+            <img id="qrImg" alt="QR code for your authenticator app" width="220" height="220">
+            <p class="muted">Cannot scan? Type this key into the app instead: <code id="secretText"></code></p>
+            <form id="confirmForm" class="inline-form">
+                <label>6-digit code
+                    <input name="code" inputmode="numeric" autocomplete="one-time-code" required>
+                </label>
+                <button class="btn btn-small" type="submit">Confirm</button>
+            </form>
+        </div>
+        <p id="setupMsg" class="error"></p>
+    </section>
+
+    <section class="card" id="codesBox" hidden>
+        <h2>Save your recovery codes</h2>
+        <p>If you lose your phone, each code below can be used once to log in. Save them somewhere safe. They are shown only once.</p>
+        <pre id="codesList" class="codes"></pre>
+        <button id="doneBtn" class="btn" type="button">I have saved these codes</button>
+    </section>
+
+    <section class="card" id="disableBox" hidden>
+        <h2>Turn off two-factor login</h2>
+        <form id="disableForm" class="inline-form">
+            <label>Current 6-digit code
+                <input name="code" inputmode="text" autocomplete="one-time-code" required>
+            </label>
+            <button class="btn btn-small btn-danger" type="submit">Turn off</button>
+        </form>
+        <p id="disableMsg" class="error"></p>
+    </section>
+
+</main>
+
+<script src="/js/security.js"></script>
+</body>
+</html>

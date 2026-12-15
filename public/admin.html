@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Administration - PINOK STAKE Portal</title>
+    <link rel="stylesheet" href="/css/portal.css">
+</head>
+<body>
+
+<header class="topbar">
+    <strong>PINOK STAKE · Administration</strong>
+    <a href="/portal.html" class="btn btn-small nav-link-btn">Portal home</a>
+    <a href="/operations.html" class="btn btn-small nav-link-btn">Daily work</a>
+    <span id="who" class="muted"></span>
+    <button id="logoutBtn" class="btn btn-small">Log out</button>
+</header>
+
+<main class="wrap">
+
+    <nav class="tabs">
+        <button class="tab admin-tab" data-tab="overview" type="button">Overview</button>
+        <button class="tab admin-tab" data-tab="meetings" type="button">Meetings</button>
+        <button class="tab" data-tab="documents" type="button">Documents</button>
+        <button class="tab" data-tab="announcements" type="button">Announcements</button>
+        <button class="tab" data-tab="leave" type="button">Leave</button>
+        <button class="tab admin-tab" data-tab="visitors" type="button">Visitors</button>
+    </nav>
+
+    <!-- OVERVIEW -->
+    <section class="tab-panel" id="tab-overview" hidden>
+        <div class="card">
+            <div class="inline">
+                <label>Date <input type="date" id="ovDate"></label>
+                <button id="ovRefresh" class="btn btn-small" type="button">Refresh</button>
+            </div>
+        </div>
+        <div class="stats" id="ovCards"></div>
+        <div class="card" id="ovBox"></div>
+    </section>
+
+    <!-- MEETINGS -->
+    <section class="tab-panel" id="tab-meetings" hidden>
+        <div class="card">
+            <h2>Schedule a meeting</h2>
+            <form id="mtgForm">
+                <div class="grid2">
+                    <label>Title <input name="title" required></label>
+                    <label>Date and time <input type="datetime-local" name="meeting_at" required></label>
+                    <label>Location <input name="location"></label>
+                    <label>Brand (optional) <select name="brand_id" class="brand-select"></select></label>
+                </div>
+                <p class="muted">Attendees</p>
+                <div id="mtgAttendees" class="check-grid"></div>
+                <button class="btn" type="submit">Schedule meeting</button>
+            </form>
+            <p id="mtgMsg" class="muted"></p>
+        </div>
+        <div class="card">
+            <h2>Meetings</h2>
+            <div id="meetingList"></div>
+        </div>
+        <div class="card" id="meetingDetail" hidden></div>
+    </section>
+
+    <!-- DOCUMENTS -->
+    <section class="tab-panel" id="tab-documents" hidden>
+        <div class="card">
+            <h2>Upload a document</h2>
+            <form id="uploadForm">
+                <div class="grid2">
+                    <label>Title <input name="title" required></label>
+                    <label>Category
+                        <select name="category" required>
+                            <option value="cac_policy">CAC registration and company policies</option>
+                            <option value="contract">Contracts and agreements</option>
+                            <option value="staff">Staff documents</option>
+                            <option value="financial">Financial records, receipts, invoices</option>
+                            <option value="minutes_letter">Meeting minutes and official letters</option>
+                            <option value="brand">Brand-specific file</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </label>
+                    <label>Brand (needed for brand files) <select name="brand_id" class="brand-select"></select></label>
+                    <label>File (PDF, Word, Excel, or image, max 10 MB) <input type="file" name="file" required></label>
+                </div>
+                <button class="btn" type="submit">Upload</button>
+            </form>
+            <p id="uploadMsg" class="muted"></p>
+        </div>
+
+        <div class="card">
+            <h2>Search documents</h2>
+            <form id="searchForm" class="inline-form">
+                <input name="q" placeholder="Search by name">
+                <select name="category">
+                    <option value="">All categories</option>
+                    <option value="cac_policy">CAC and policies</option>
+                    <option value="contract">Contracts</option>
+                    <option value="staff">Staff</option>
+                    <option value="financial">Financial</option>
+                    <option value="minutes_letter">Minutes and letters</option>
+                    <option value="brand">Brand</option>
+                    <option value="other">Other</option>
+                </select>
+                <select name="brand_id" class="brand-select"></select>
+                <label>From <input type="date" name="from"></label>
+                <label>To <input type="date" name="to"></label>
+                <button class="btn btn-small" type="submit">Search</button>
+            </form>
+            <div id="docResults"></div>
+        </div>
+    </section>
+
+    <!-- ANNOUNCEMENTS -->
+    <section class="tab-panel" id="tab-announcements" hidden>
+        <div class="card">
+            <h2>My announcements</h2>
+            <div id="annInbox"></div>
+        </div>
+
+        <div class="card admin-only" id="composeBox" hidden>
+            <h2>Send an announcement</h2>
+            <form id="annForm">
+                <div class="grid2">
+                    <label>Title <input name="title" required></label>
+                    <label>Audience
+                        <select name="audience" required>
+                            <option value="all">All active staff</option>
+                            <option value="brand">One brand</option>
+                            <option value="department">One department</option>
+                            <option value="selected">Selected people</option>
+                        </select>
+                    </label>
+                    <label>Brand (for "One brand") <select name="brand_id" class="brand-select"></select></label>
+                    <label>Department (for "One department") <input name="department" placeholder="e.g. Sales"></label>
+                </div>
+                <label>Message <textarea name="body" rows="4" required></textarea></label>
+                <p class="muted">Selected people (only if you chose "Selected people")</p>
+                <div id="annPeople" class="check-grid"></div>
+                <button class="btn" type="submit">Send</button>
+            </form>
+            <p id="annMsg" class="muted"></p>
+            <h3>Sent</h3>
+            <div id="annSent"></div>
+        </div>
+    </section>
+
+    <!-- LEAVE -->
+    <section class="tab-panel" id="tab-leave" hidden>
+        <div class="card">
+            <h2>Request leave</h2>
+            <form id="leaveForm">
+                <div class="grid2">
+                    <label>Type
+                        <select name="leave_type" required>
+                            <option value="Annual">Annual leave</option>
+                            <option value="Sick">Sick leave</option>
+                            <option value="Compassionate">Compassionate leave</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </label>
+                    <label>From <input type="date" name="start_date" required></label>
+                    <label>To <input type="date" name="end_date" required></label>
+                </div>
+                <label>Reason <textarea name="reason" rows="3" required></textarea></label>
+                <button class="btn" type="submit">Send request</button>
+            </form>
+            <p id="leaveMsg" class="muted"></p>
+            <h3>My leave</h3>
+            <div id="leaveMine"></div>
+        </div>
+        <div class="card">
+            <h2>Leave waiting for my approval</h2>
+            <div id="leaveReview"></div>
+        </div>
+    </section>
+
+    <!-- VISITORS -->
+    <section class="tab-panel" id="tab-visitors" hidden>
+        <div class="card">
+            <h2>Record a visitor</h2>
+            <form id="visitForm">
+                <div class="grid2">
+                    <label>Visitor name <input name="visitor_name" required></label>
+                    <label>Contact (phone or email) <input name="contact"></label>
+                    <label>Purpose <input name="purpose" required></label>
+                    <label>Visit date and time <input type="datetime-local" name="visit_at" required></label>
+                    <label>Person being visited <select name="host_user_id" class="people-select"></select></label>
+                    <label>Brand (optional) <select name="brand_id" class="brand-select"></select></label>
+                </div>
+                <button class="btn" type="submit">Record visitor</button>
+            </form>
+            <p id="visitMsg" class="muted"></p>
+        </div>
+        <div class="card">
+            <div class="inline">
+                <label>Day <input type="date" id="vDate"></label>
+                <button id="vRefresh" class="btn btn-small" type="button">Refresh</button>
+            </div>
+            <div id="visitorList"></div>
+        </div>
+    </section>
+
+</main>
+
+<script src="/js/admin.js"></script>
+</body>
+</html>

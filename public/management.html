@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Management - PINOK STAKE Portal</title>
+    <link rel="stylesheet" href="/css/portal.css">
+</head>
+<body>
+
+<header class="topbar">
+    <strong>PINOK STAKE · Management</strong>
+    <a href="/portal.html" class="btn btn-small nav-link-btn">Portal home</a>
+    <span id="who" class="muted"></span>
+    <button id="logoutBtn" class="btn btn-small" type="button">Log out</button>
+</header>
+
+<main class="wrap">
+
+    <nav class="tabs">
+        <button class="tab active" data-tab="alerts" type="button">My alerts</button>
+        <button class="tab" data-tab="dashboard" id="tabDash" type="button" hidden>Dashboard</button>
+        <button class="tab" data-tab="performance" id="tabPerf" type="button" hidden>Brand performance</button>
+        <button class="tab" data-tab="reports" id="tabReports" type="button" hidden>Reports and exports</button>
+        <button class="tab" data-tab="audit" id="tabAudit" type="button" hidden>Audit log</button>
+    </nav>
+
+    <!-- ALERTS -->
+    <section class="tab-panel" id="tab-alerts">
+        <div class="card">
+            <h2>What needs my attention</h2>
+            <div id="alertList"></div>
+        </div>
+    </section>
+
+    <!-- DASHBOARD -->
+    <section class="tab-panel" id="tab-dashboard" hidden>
+        <div class="card">
+            <form id="dashForm" class="inline-form">
+                <label>Day <input type="date" name="date"></label>
+                <label>From <input type="date" name="from"></label>
+                <label>To <input type="date" name="to"></label>
+                <label>Brand <select name="brand_id"></select></label>
+                <label>Department <input name="department" placeholder="All"></label>
+                <button class="btn btn-small" type="submit">Show</button>
+                <button class="btn btn-small" type="button" data-range="month">This month</button>
+                <button class="btn btn-small" type="button" data-range="year">This year</button>
+            </form>
+            <p id="dashNote" class="muted"></p>
+        </div>
+        <div class="stats" id="dashCards"></div>
+        <div class="two-col">
+            <div class="card"><h3>Not checked in on this day</h3><div id="dashNotIn"></div></div>
+            <div class="card"><h3>Daily reports not submitted</h3><div id="dashReports"></div></div>
+        </div>
+        <div class="card"><h3>Brands at a glance (selected period)</h3><div id="dashBrands"></div></div>
+        <div class="two-col">
+            <div class="card"><h3>Upcoming meetings</h3><div id="dashMeetings"></div></div>
+            <div class="card"><h3>Recent activity</h3><div id="dashActivity"></div></div>
+        </div>
+    </section>
+
+    <!-- PERFORMANCE -->
+    <section class="tab-panel" id="tab-performance" hidden>
+        <div class="card">
+            <form id="perfForm" class="inline-form">
+                <label>From <input type="date" name="from"></label>
+                <label>To <input type="date" name="to"></label>
+                <label>Brand <select name="brand_id"></select></label>
+                <button class="btn btn-small" type="submit">Show</button>
+                <button class="btn btn-small" type="button" data-range="month">This month</button>
+                <button class="btn btn-small" type="button" data-range="year">This year</button>
+            </form>
+            <p class="muted">Attendance and report rates are measured against Monday to Friday working days for each staff member.</p>
+        </div>
+        <div class="card"><div id="perfBox"></div></div>
+    </section>
+
+    <!-- REPORTS -->
+    <section class="tab-panel" id="tab-reports" hidden>
+        <div class="card">
+            <h2>Download a report</h2>
+            <form id="exportForm" class="inline-form">
+                <label>Report <select name="type" id="exportType"></select></label>
+                <label>Brand <select name="brand_id"></select></label>
+                <label>From <input type="date" name="from"></label>
+                <label>To <input type="date" name="to"></label>
+                <label>Format
+                    <select name="format">
+                        <option value="xlsx">Excel (.xlsx)</option>
+                        <option value="pdf">PDF</option>
+                    </select>
+                </label>
+                <button class="btn btn-small" type="submit">Download</button>
+                <button class="btn btn-small" type="button" data-range="month">This month</button>
+                <button class="btn btn-small" type="button" data-range="year">This year</button>
+            </form>
+            <p class="muted">Monthly report: first to last day of the month. Annual report: 1 January to 31 December.</p>
+            <p id="exportMsg" class="muted"></p>
+        </div>
+    </section>
+
+    <!-- AUDIT -->
+    <section class="tab-panel" id="tab-audit" hidden>
+        <div class="card">
+            <form id="auditForm" class="inline-form">
+                <label>From <input type="date" name="from"></label>
+                <label>To <input type="date" name="to"></label>
+                <label>Person <select name="actor_id"></select></label>
+                <label>Action contains <input name="action" placeholder="e.g. expense"></label>
+                <label>Record type
+                    <select name="entity">
+                        <option value="">All</option>
+                        <option value="user">User</option>
+                        <option value="brand">Brand</option>
+                        <option value="attendance">Attendance</option>
+                        <option value="attendance_request">Attendance request</option>
+                        <option value="daily_report">Daily report</option>
+                        <option value="task">Task</option>
+                        <option value="expense">Expense</option>
+                        <option value="income">Income</option>
+                        <option value="document">Document</option>
+                        <option value="meeting">Meeting</option>
+                        <option value="announcement">Announcement</option>
+                        <option value="leave_request">Leave</option>
+                        <option value="visitor">Visitor</option>
+                        <option value="budget">Budget</option>
+                        <option value="report">Report export</option>
+                    </select>
+                </label>
+                <button class="btn btn-small" type="submit">Search</button>
+            </form>
+            <p class="muted">Showing the latest 300 entries. Entries can be added but never changed or deleted.</p>
+        </div>
+        <div class="card"><div id="auditBox"></div></div>
+    </section>
+
+</main>
+
+<script src="/js/management.js"></script>
+</body>
+</html>

@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daily Work - PINOK STAKE Portal</title>
+    <link rel="stylesheet" href="/css/portal.css">
+</head>
+<body>
+
+<header class="topbar">
+    <strong>PINOK STAKE · Daily Work</strong>
+    <a href="/portal.html" class="btn btn-small nav-link-btn">Portal home</a>
+    <span id="who" class="muted"></span>
+    <button id="logoutBtn" class="btn btn-small">Log out</button>
+</header>
+
+<main class="wrap">
+
+    <div class="two-col">
+        <section class="card">
+            <h2>Check in and check out</h2>
+            <label>Brand
+                <select id="attBrand" class="my-brand"></select>
+            </label>
+            <div class="inline">
+                <button id="btnCheckIn" class="btn" type="button">Check in</button>
+                <button id="btnCheckOut" class="btn btn-secondary" type="button">Check out</button>
+            </div>
+            <p id="attMsg" class="muted"></p>
+            <h3>Today</h3>
+            <div id="todayList"></div>
+            <h3>Last 30 days</h3>
+            <div id="history"></div>
+        </section>
+
+        <section class="card">
+            <h2>Request an explanation or correction</h2>
+            <form id="reqForm">
+                <label>Brand
+                    <select name="brand_id" class="my-brand" required></select>
+                </label>
+                <label>Date
+                    <input type="date" name="work_date" required>
+                </label>
+                <label>Type
+                    <select name="request_type" required>
+                        <option value="explanation">Explanation (late or absent)</option>
+                        <option value="correction">Correction (wrong times)</option>
+                    </select>
+                </label>
+                <label>Reason (required)
+                    <textarea name="reason" rows="3" required></textarea>
+                </label>
+                <div class="grid2">
+                    <label>Correct check-in time
+                        <input type="datetime-local" name="requested_check_in">
+                    </label>
+                    <label>Correct check-out time
+                        <input type="datetime-local" name="requested_check_out">
+                    </label>
+                </div>
+                <button class="btn" type="submit">Send request</button>
+            </form>
+            <p id="reqMsg" class="muted"></p>
+            <h3>My requests</h3>
+            <div id="myRequests"></div>
+        </section>
+    </div>
+
+    <div class="two-col">
+        <section class="card">
+            <h2>Daily report</h2>
+            <form id="reportForm">
+                <div class="grid2">
+                    <label>Brand
+                        <select name="brand_id" class="my-brand" required></select>
+                    </label>
+                    <label>Date
+                        <input type="date" name="report_date" id="reportDate">
+                    </label>
+                </div>
+                <label>Tasks completed (required)
+                    <textarea name="tasks_done" rows="3" required></textarea>
+                </label>
+                <label>Work not completed, and why
+                    <textarea name="work_not_done" rows="2"></textarea>
+                </label>
+                <label>Challenges or important updates
+                    <textarea name="challenges" rows="2"></textarea>
+                </label>
+                <button class="btn" type="submit">Submit report</button>
+            </form>
+            <p id="reportMsg" class="muted"></p>
+        </section>
+
+        <section class="card">
+            <h2>My recent reports</h2>
+            <div id="myReports"></div>
+        </section>
+    </div>
+
+    <section class="card">
+        <h2>My tasks</h2>
+        <div id="myTasks"></div>
+    </section>
+
+    <div id="managerArea" hidden>
+        <h2 class="section-divider">Manager dashboard</h2>
+
+        <section class="card">
+            <div class="inline">
+                <label>Brand
+                    <select id="mgrBrand" class="managed-brand"></select>
+                </label>
+                <label>Date
+                    <input type="date" id="mgrDate">
+                </label>
+                <button id="mgrRefresh" class="btn btn-small" type="button">Refresh</button>
+            </div>
+        </section>
+
+        <div class="two-col">
+            <section class="card">
+                <h3>Not checked in</h3>
+                <div id="missingCheckins"></div>
+            </section>
+            <section class="card">
+                <h3>Reports not submitted</h3>
+                <div id="missingReports"></div>
+            </section>
+        </div>
+
+        <section class="card">
+            <h3>Attendance requests to decide</h3>
+            <div id="requestsToReview"></div>
+        </section>
+
+        <section class="card">
+            <h3>Daily reports to review</h3>
+            <div id="reportsToReview"></div>
+        </section>
+
+        <div class="two-col">
+            <section class="card">
+                <h3>Create a task</h3>
+                <form id="taskForm">
+                    <label>Title
+                        <input name="title" required>
+                    </label>
+                    <label>Description
+                        <textarea name="description" rows="2"></textarea>
+                    </label>
+                    <div class="grid2">
+                        <label>Priority
+                            <select name="priority">
+                                <option value="low">Low</option>
+                                <option value="medium" selected>Medium</option>
+                                <option value="high">High</option>
+                            </select>
+                        </label>
+                        <label>Due date
+                            <input type="date" name="due_date">
+                        </label>
+                    </div>
+                    <p class="muted">Assign to:</p>
+                    <div id="assigneeBoxes"></div>
+                    <button class="btn" type="submit">Create task</button>
+                </form>
+                <p id="taskMsg" class="muted"></p>
+            </section>
+
+            <section class="card">
+                <h3>Tasks for this brand</h3>
+                <div id="brandTasks"></div>
+            </section>
+        </div>
+
+        <section class="card">
+            <h3>Attendance summary</h3>
+            <div class="inline">
+                <label>From <input type="date" id="sumFrom"></label>
+                <label>To <input type="date" id="sumTo"></label>
+                <button id="loadSummary" class="btn btn-small" type="button">Load summary</button>
+            </div>
+            <div id="summaryBox"></div>
+        </section>
+    </div>
+
+</main>
+
+<script src="/js/operations.js"></script>
+</body>
+</html>

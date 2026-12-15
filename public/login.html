@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal Login - PINOK STAKE</title>
+    <link rel="stylesheet" href="/css/portal.css">
+</head>
+<body class="center">
+
+<form id="loginForm" class="card narrow">
+    <h1>PINOK STAKE</h1>
+    <p class="muted">Company Management Portal</p>
+    <label>Email
+        <input type="email" name="email" required autocomplete="username">
+    </label>
+    <label>Password
+        <input type="password" name="password" required autocomplete="current-password">
+    </label>
+    <button type="submit" class="btn">Log in</button>
+    <p id="msg" class="error"></p>
+</form>
+
+<form id="codeForm" class="card narrow" hidden>
+    <h1>Verification</h1>
+    <p class="muted">Enter the 6-digit code from your authenticator app. If you have lost your phone, enter one of your recovery codes instead.</p>
+    <label>Code
+        <input name="code" inputmode="text" autocomplete="one-time-code" required>
+    </label>
+    <button type="submit" class="btn">Verify and continue</button>
+    <p><a href="/login.html" class="link">Start again</a></p>
+    <p id="codeMsg" class="error"></p>
+</form>
+
+<script src="/js/login.js"></script>
+</body>
+</html>
